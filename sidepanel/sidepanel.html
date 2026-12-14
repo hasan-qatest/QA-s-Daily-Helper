@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>QA's Daily Helper</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="../assets/base.css">
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <header class="bar app-header">
+    <div class="brand">
+      <img src="../assets/icons/icon48.png" alt="" width="20" height="20">
+      <h1>QA's Daily Helper</h1>
+    </div>
+    <span class="hdr-tools">
+      <button id="btnClearAll" type="button" class="hdr-icon" title="Clear All" aria-label="Clear All work data" aria-expanded="false" aria-controls="clearAllBar"><i data-icon="eraser" data-size="15"></i></button>
+      <button id="btnSettings" type="button" title="Settings" aria-label="Open settings">&#9881; Settings</button>
+    </span>
+  </header>
+  <div id="clearAllBar" class="clear-bar hidden" role="region" aria-label="Clear All confirmation"></div>
+
+  <nav class="tabs" role="tablist" aria-label="Modules">
+    <button class="tab" role="tab" id="tab-ats" data-tab="ats" data-full="ATS" data-short="ATS" title="Acceptance Test Scenario" aria-controls="panel-ats"><i data-icon="ats" data-size="16"></i><span class="tab-label">ATS</span></button>
+    <button class="tab" role="tab" id="tab-testcase" data-tab="testcase" data-full="Test Case" data-short="Test Case" title="Manual Test Case generation" aria-controls="panel-testcase"><i data-icon="testcase" data-size="16"></i><span class="tab-label">Test Case</span></button>
+    <button class="tab" role="tab" id="tab-bug" data-tab="bug" data-full="Bug Sheet Filler" data-short="Bug Sheet" title="Bug Sheet Filler" aria-controls="panel-bug"><i data-icon="bug" data-size="16"></i><span class="tab-label">Bug Sheet</span></button>
+    <button class="tab" role="tab" id="tab-automation" data-tab="automation" data-full="Automation Script" data-short="Scripts" title="Automation Script generation" aria-controls="panel-automation"><i data-icon="automation" data-size="16"></i><span class="tab-label">Scripts</span></button>
+    <button class="tab" role="tab" id="tab-status" data-tab="status" data-full="Daily Status" data-short="Status" title="Daily Status for stand-up" aria-controls="panel-status"><i data-icon="status" data-size="16"></i><span class="tab-label">Status</span></button>
+  </nav>
+
+  <!-- ===================== ATS ===================== -->
+  <section class="panel" id="panel-ats" role="tabpanel" aria-labelledby="tab-ats" hidden>
+    <main>
+      <div class="card">
+        <div class="card-title">Story details <span class="muted">(pick a Jira story or enter manually, then generate)</span></div>
+        <div id="ats_story"></div>
+        <div id="ats_pick_confirm"></div>
+        <label class="lbl" for="ats_title">Title <span class="muted">(optional)</span></label>
+        <input id="ats_title" type="text" maxlength="500" placeholder="e.g. User can reset password via email link">
+        <label class="lbl" for="ats_desc">Description <span class="muted">(optional)</span></label>
+        <textarea id="ats_desc" rows="5" placeholder="Paste the user story description and acceptance criteria"></textarea>
+        <label class="lbl" for="ats_add">Additional Information</label>
+        <textarea id="ats_add" rows="2" placeholder="Business rules, constraints, environments, out-of-scope items (optional)"></textarea>
+        <span class="lbl">Screenshot <span class="muted">(optional)</span></span>
+        <div id="ats_shot" class="shot" tabindex="-1"></div>
+        <div class="cfg-line" id="ats_cfg"></div>
+        <div class="row-end">
+          <button type="button" class="btn generate" id="ats_generate"><i data-icon="sparkle" data-size="14"></i>Generate</button>
+        </div>
+      </div>
+
+      <div class="card output-card">
+        <div class="out-head">
+          <h2>Acceptance Test Scenario</h2>
+          <span class="out-tools">
+            <button type="button" class="icon-btn" id="ats_add_row" title="Add a scenario" aria-label="Add a scenario"><i data-icon="plus" data-size="14"></i></button>
+            <button type="button" class="icon-btn" id="ats_copy" title="Copy all scenarios" aria-label="Copy all scenarios"><i data-icon="copy" data-size="14"></i></button>
+          </span>
+        </div>
+        <div id="ats_msg" class="msg hidden"></div>
+        <ol id="ats_list" class="num-list" aria-label="Generated acceptance test scenarios"></ol>
+        <p id="ats_empty" class="empty-state">Generated scenarios appear here as an editable numbered list. Copy them and paste into your Jira story.</p>
+      </div>
+
+      <div id="ats_eval"></div>
+    </main>
+    <footer class="bar actions">
+      <button type="button" class="btn" id="ats_clear">Clear</button>
+      <button type="button" class="btn submit" id="ats_submit" disabled title="Append all scenarios to the Acceptance Test Scenario sheet"><i data-icon="send" data-size="14"></i>Submit</button>
+    </footer>
+  </section>
+
+  <!-- ===================== TEST CASE ===================== -->
+  <section class="panel" id="panel-testcase" role="tabpanel" aria-labelledby="tab-testcase" hidden>
+    <main>
+      <div class="card">
+        <div class="card-title">Requirement details
+          <button type="button" class="btn sm" id="tc_from_ats" title="Import the Acceptance Test Scenarios (and the story Title / Description) from the ATS tab"><i data-icon="import" data-size="14"></i>Import from ATS</button>
+        </div>
+        <div class="help">Generate from any one of: Title, Description, Additional Information, a Jira story, a screenshot, or the scenarios imported from the ATS tab. While ATS is imported, the count and categories follow the ATS.</div>
+        <div id="tc_ats_box" class="ats-import hidden" aria-live="polite">
+          <div class="ats-import-head">
+            <span id="tc_ats_summary"></span>
+            <button type="button" class="icon-btn danger" id="tc_ats_remove" title="Stop using the ATS scenarios" aria-label="Remove imported ATS scenarios"><i data-icon="x" data-size="13"></i></button>
+          </div>
+          <ol id="tc_ats_list" class="ats-import-list" aria-label="Imported acceptance test scenarios"></ol>
+        </div>
+        <div id="tc_story"></div>
+        <div id="tc_pick_confirm"></div>
+        <label class="lbl" for="tc_title">Title <span class="muted">(optional)</span></label>
+        <input id="tc_title" type="text" maxlength="500" placeholder="Feature or story title">
+        <label class="lbl" for="tc_desc">Description <span class="muted">(optional)</span></label>
+        <textarea id="tc_desc" rows="5" placeholder="Requirement / story description and acceptance criteria"></textarea>
+        <label class="lbl" for="tc_add">Additional Information</label>
+        <textarea id="tc_add" rows="2" placeholder="Test data, environments, constraints (optional)"></textarea>
+        <span class="lbl">Screenshot <span class="muted">(optional)</span></span>
+        <div id="tc_shot" class="shot" tabindex="-1"></div>
+        <div class="cfg-line" id="tc_cfg"></div>
+        <div class="row-end">
+          <button type="button" class="btn generate" id="tc_generate"><i data-icon="sparkle" data-size="14"></i>Generate</button>
+        </div>
+      </div>
+
+      <div class="card output-card">
+        <div class="out-head">
+          <h2>Test Cases <span class="count-pill" id="tc_count">0</span></h2>
+          <span class="out-tools">
+            <button type="button" class="icon-btn" id="tc_add_row" title="Add a test case row" aria-label="Add a test case row"><i data-icon="plus" data-size="14"></i></button>
+            <button type="button" class="icon-btn" id="tc_copy" title="Copy all as a table (paste into Sheets/Excel)" aria-label="Copy all test cases"><i data-icon="copy" data-size="14"></i></button>
+          </span>
+        </div>
+        <div id="tc_msg" class="msg hidden"></div>
+        <div class="table-wrap" id="tc_table_wrap"></div>
+        <p id="tc_empty" class="empty-state">Generated test cases appear here in an editable table with your configured columns.</p>
+      </div>
+
+      <div id="tc_eval"></div>
+    </main>
+    <footer class="bar actions">
+      <button type="button" class="btn" id="tc_clear">Clear</button>
+      <button type="button" class="btn submit" id="tc_submit" disabled><i data-icon="send" data-size="14"></i>Submit</button>
+    </footer>
+  </section>
+
+  <!-- ===================== BUG SHEET FILLER ===================== -->
+  <section class="panel" id="panel-bug" role="tabpanel" aria-labelledby="tab-bug" hidden>
+    <main>
+      <div id="banner" class="banner info hidden" role="status" aria-live="polite">
+        <p id="bannerText"></p>
+        <button id="bannerClose" type="button" aria-label="Dismiss message">&times;</button>
+      </div>
+
+      <div class="card ai-card" id="bug_ai_card">
+        <div class="card-title">Bug context <span class="muted">(AI fills the fields below)</span></div>
+        <label class="lbl" for="bug_in_scenario">Test Scenario <span class="muted">(optional)</span></label>
+        <input id="bug_in_scenario" type="text" maxlength="1000" placeholder="What was being tested (filled automatically from a test case)">
+        <label class="lbl" for="bug_in_expected">Expected Result <span class="muted">(optional)</span></label>
+        <textarea id="bug_in_expected" rows="2" placeholder="What should have happened"></textarea>
+        <label class="lbl" for="bug_in_actual">Actual Result <span class="muted">(optional)</span></label>
+        <textarea id="bug_in_actual" rows="2" placeholder="What actually happened"></textarea>
+        <label class="lbl" for="bug_ai_desc">Describe the Bug <span class="muted">(optional)</span></label>
+        <textarea id="bug_ai_desc" rows="3" required aria-required="true" placeholder="What happened, where, how you got there. Paste logs or error text if you have them."></textarea>
+        <span class="lbl">Screenshot <span class="muted">(optional)</span></span>
+        <div id="bug_shot" class="shot" tabindex="-1"></div>
+        <div class="row-end">
+          <button type="button" class="btn generate" id="bug_generate"><i data-icon="sparkle" data-size="14"></i>Generate</button>
+        </div>
+      </div>
+      <form id="bugForm" autocomplete="off" onsubmit="return false;">
+        <div id="fields"></div>
+      </form>
+    </main>
+    <footer class="bar actions">
+      <button id="btnClear" type="button" class="btn">Clear form</button>
+      <button id="btnSubmit" type="button" class="btn submit"><i data-icon="send" data-size="14"></i>Submit</button>
+    </footer>
+  </section>
+
+  <!-- ===================== AUTOMATION SCRIPT ===================== -->
+  <section class="panel" id="panel-automation" role="tabpanel" aria-labelledby="tab-automation" hidden>
+    <main>
+      <div class="card">
+        <div class="grid2">
+          <div>
+            <label class="lbl" for="au_framework">Framework</label>
+            <select id="au_framework"></select>
+          </div>
+          <div>
+            <label class="lbl" for="au_language">Language</label>
+            <select id="au_language"></select>
+          </div>
+        </div>
+        <div id="au_lang_help" class="help"></div>
+      </div>
+
+      <!-- UI frameworks: sources from the ATS / Test Case tabs -->
+      <div class="card" id="au_sources_card">
+        <div class="card-title">Sources <span class="muted">(generated in other tabs)</span></div>
+        <div id="au_sources" class="sources"></div>
+      </div>
+
+      <!-- Rest Assured: API collection -->
+      <div class="card hidden" id="au_api_card">
+        <div class="card-title">API Configurations
+          <button type="button" class="btn sm primary" id="api_add"><i data-icon="plus" data-size="14"></i>Add API</button>
+        </div>
+        <div class="help">Tick the APIs to include. Each API keeps its own endpoint, method, headers, authentication, parameters, body and assertions.</div>
+        <ul id="api_list" class="api-list" aria-label="Saved API configurations"></ul>
+        <p id="api_empty" class="empty-state">No APIs configured yet. Click <strong>Add API</strong> to configure your first endpoint.</p>
+      </div>
+
+      <!-- Rest Assured: API editor -->
+      <div class="card hidden" id="au_api_editor" aria-label="API configuration editor">
+        <div class="card-title"><span id="api_editor_title">New API</span></div>
+        <label class="lbl req" for="api_name">API Name</label>
+        <input id="api_name" type="text" maxlength="80" placeholder="e.g. Create User">
+        <div class="grid-method">
+          <div>
+            <label class="lbl" for="api_method">HTTP Method</label>
+            <select id="api_method"></select>
+          </div>
+          <div>
+            <label class="lbl req" for="api_endpoint">API Endpoint</label>
+            <input id="api_endpoint" type="url" spellcheck="false" placeholder="https://api.example.com/v1/users/{id}">
+          </div>
+        </div>
+        <span class="lbl">Headers</span>
+        <div id="api_headers" class="kv"></div>
+        <span class="lbl">Query Parameters</span>
+        <div id="api_query" class="kv"></div>
+        <label class="lbl" for="api_auth_type">Authentication</label>
+        <select id="api_auth_type"></select>
+        <div id="api_auth_fields" class="auth-fields"></div>
+        <div class="help">Secrets are never stored: the generated project reads them from the environment variables named here.</div>
+        <span class="lbl">Request Body</span>
+        <div class="seg" role="radiogroup" aria-label="Request body type">
+          <label><input type="radio" name="api_body_type" value="none" checked> None</label>
+          <label><input type="radio" name="api_body_type" value="json"> JSON</label>
+          <label><input type="radio" name="api_body_type" value="xml"> XML</label>
+        </div>
+        <div id="api_body_wrap" class="hidden">
+          <textarea id="api_body" class="code" rows="8" spellcheck="false" placeholder="Request body"></textarea>
+          <div class="row-end gap">
+            <button type="button" class="btn sm" id="api_body_format">Format</button>
+            <button type="button" class="btn sm" id="api_body_validate">Validate</button>
+          </div>
+          <div id="api_body_msg" class="msg hidden"></div>
+        </div>
+        <label class="lbl req" for="api_status">Expected HTTP Status Code</label>
+        <input id="api_status" type="number" min="100" max="599" step="1" value="200">
+        <span class="lbl">Response Validation <span class="muted">(optional)</span></span>
+        <div class="grid2">
+          <div><label class="lbl sub" for="api_ct">Content type contains</label><input id="api_ct" type="text" placeholder="application/json"></div>
+          <div><label class="lbl sub" for="api_maxms">Max response time (ms)</label><input id="api_maxms" type="number" min="1" step="1" placeholder="3000"></div>
+        </div>
+        <label class="lbl sub" for="api_contains">Response body contains <span class="muted">(one text per line)</span></label>
+        <textarea id="api_contains" rows="2" spellcheck="false"></textarea>
+        <span class="lbl">JSONPath Assertions <span class="muted">(optional)</span></span>
+        <div id="api_asserts" class="asserts"></div>
+        <button type="button" class="link-btn" id="api_assert_add">+ Add assertion</button>
+        <div id="api_errors" class="msg hidden" role="alert"></div>
+        <div class="row-end gap">
+          <button type="button" class="btn" id="api_cancel">Cancel</button>
+          <button type="button" class="btn primary" id="api_save">Save API</button>
+        </div>
+      </div>
+
+      <!-- UI frameworks: options -->
+      <div class="card" id="au_ui_opts">
+        <label class="lbl" for="au_base_url">Application URL <span class="muted">(optional, used as BASE_URL)</span></label>
+        <input id="au_base_url" type="url" placeholder="https://staging.example.com">
+        <span class="lbl">Existing Script <span class="muted">(optional, .zip only)</span></span>
+        <div class="file-pick">
+          <input type="file" id="au_zip" accept=".zip,application/zip,application/x-zip-compressed" class="hidden">
+          <button type="button" class="btn sm" id="au_zip_btn"><i data-icon="upload" data-size="14"></i>Choose ZIP</button>
+          <span id="au_zip_name" class="muted">No file chosen</span>
+          <button type="button" class="icon-btn danger hidden" id="au_zip_remove" title="Remove ZIP" aria-label="Remove ZIP"><i data-icon="trash" data-size="14"></i></button>
+        </div>
+        <div id="au_zip_info" class="help hidden"></div>
+        <label class="lbl" for="au_add">Additional Information</label>
+        <textarea id="au_add" rows="3" placeholder="Login flow, test accounts (no real passwords), locator conventions, CI target, etc. (optional)"></textarea>
+      </div>
+
+      <div class="card output-card">
+        <div class="out-head"><h2>Generated Framework</h2></div>
+        <div id="au_msg" class="msg hidden"></div>
+        <div id="au_progress" class="progress hidden"><div class="progress-bar"></div><span id="au_progress_text"></span></div>
+        <ul id="au_files" class="file-tree"></ul>
+        <p id="au_empty" class="empty-state">Generate ATS or Test Cases first, then generate a complete, runnable framework and download it as a ZIP.</p>
+      </div>
+    </main>
+    <footer class="bar actions">
+      <button type="button" class="btn generate" id="au_generate" disabled><i data-icon="sparkle" data-size="14"></i>Generate</button>
+      <button type="button" class="btn submit" id="au_download" disabled><i data-icon="download" data-size="14"></i>Download Script</button>
+    </footer>
+  </section>
+
+  <!-- ===================== DAILY STATUS ===================== -->
+  <section class="panel" id="panel-status" role="tabpanel" aria-labelledby="tab-status" hidden>
+    <main>
+      <div class="card">
+        <div class="card-title">Activities to report</div>
+        <div id="ds_checks" class="checks"></div>
+        <label class="lbl" for="ds_add">Additional Information</label>
+        <textarea id="ds_add" rows="3" placeholder="Anything else to mention: meetings, environment issues, clarifications received (optional)"></textarea>
+        <div id="ds_ctx" class="help"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Execution summary <span class="muted">(optional, never guessed)</span></div>
+        <label class="lbl" for="ds_feature">Module / Feature</label>
+        <input id="ds_feature" type="text" maxlength="200" placeholder="e.g. Checkout and Payments">
+        <div class="grid4">
+          <div><label class="lbl" for="ds_executed">Executed</label><input id="ds_executed" type="number" min="0" step="1" inputmode="numeric"></div>
+          <div><label class="lbl" for="ds_passed">Passed</label><input id="ds_passed" type="number" min="0" step="1" inputmode="numeric"></div>
+          <div><label class="lbl" for="ds_failed">Failed</label><input id="ds_failed" type="number" min="0" step="1" inputmode="numeric"></div>
+          <div><label class="lbl" for="ds_blocked">Blocked</label><input id="ds_blocked" type="number" min="0" step="1" inputmode="numeric"></div>
+        </div>
+        <label class="lbl" for="ds_defects">Defects identified</label>
+        <input id="ds_defects" type="number" min="0" step="1" inputmode="numeric">
+        <div id="ds_defects_help" class="help"></div>
+        <label class="lbl" for="ds_planned">Planned activities</label>
+        <textarea id="ds_planned" rows="2" placeholder="What the team will focus on today"></textarea>
+        <label class="lbl" for="ds_risks">Risks and blockers</label>
+        <textarea id="ds_risks" rows="2" placeholder="Dependencies, environment issues, pending clarifications"></textarea>
+        <div class="help">Empty items are reported as "not provided". Numbers are taken exactly as entered.</div>
+      </div>
+      <div class="card output-card">
+        <div class="out-head">
+          <label for="ds_out"><h2>Daily Status</h2></label>
+          <span class="out-tools">
+            <button type="button" class="icon-btn" id="ds_copy" title="Copy the complete Daily Status" aria-label="Copy the complete Daily Status"><i data-icon="copy" data-size="14"></i></button>
+          </span>
+        </div>
+        <div id="ds_msg" class="msg hidden"></div>
+        <textarea id="ds_out" class="big-out" rows="16" placeholder="Your generated stand-up update appears here. You can edit it before copying."></textarea>
+      </div>
+    </main>
+    <footer class="bar actions">
+      <button type="button" class="btn" id="ds_clear">Clear</button>
+      <button type="button" class="btn generate" id="ds_generate" disabled><i data-icon="sparkle" data-size="14"></i>Generate</button>
+    </footer>
+  </section>
+
+  <script src="../scripts/config.js"></script>
+  <script src="../scripts/shared.js"></script>
+  <script src="../scripts/core/crypto.js"></script>
+  <script src="../scripts/core/store.js"></script>
+  <script src="../scripts/core/ui.js"></script>
+  <script src="../scripts/richtext.js"></script>
+  <script src="../scripts/ai/providers.js"></script>
+  <script src="../scripts/ai/aiService.js"></script>
+  <script src="../scripts/ai/prompts.js"></script>
+  <script src="../scripts/services/screenshot.js"></script>
+  <script src="../scripts/services/zip.js"></script>
+  <script src="../scripts/services/jira.js"></script>
+  <script src="../scripts/services/evaluation.js"></script>
+  <script src="../scripts/automation/templates.js"></script>
+  <script src="../scripts/automation/templates-extra.js"></script>
+  <script src="../scripts/automation/restassured.js"></script>
+  <script src="../scripts/automation/locators.js"></script>
+  <script src="../scripts/automation/guide.js"></script>
+  <script src="../scripts/automation/validator.js"></script>
+  <script src="../scripts/services/syntax.js"></script>
+  <script src="../scripts/automation/generator.js"></script>
+  <script src="components.js"></script>
+  <script src="tabs/ats.js"></script>
+  <script src="tabs/testcase.js"></script>
+  <script src="tabs/bug.js"></script>
+  <script src="tabs/automation.js"></script>
+  <script src="tabs/status.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

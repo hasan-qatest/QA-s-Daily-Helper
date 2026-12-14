@@ -1,0 +1,76 @@
+PASS NAV-01 Extension loads with name, five tabs in order, ATS default
+PASS NAV-02 Active tab is visually emphasised (wider, larger text); inactive tabs stay clickable
+PASS AI-01 Generate without AI connection shows actionable error
+PASS SET-01 Settings opens on Connection with four sections; API key field is masked
+PASS SET-02 Wrong API key -> clear authentication error
+PASS SET-03 Invalid model -> model error
+PASS SET-04 Valid key + model: Test Connection succeeds, Save enables generation; key stored encrypted
+PASS SET-05 Apps Script / sheet URL validation messages
+PASS SET-06 Sheets Test Connection without OAuth client reports the setup step (no false success)
+PASS SET-07 ATS settings: category pills multi-select, count options 5-50, default 10, save
+PASS SET-08 Test Case headers: add, duplicate/formula rejected, remove, reorder; save
+PASS SET-09 Bug Sheet Filler settings show 15 standard headers and spec dropdown values
+PASS SET-10 Export configuration downloads JSON without the API key
+PASS SET-11 Unsaved changes warn before leaving; Back returns to the previous tab
+PASS ATS-01 Generate produces exactly the configured count, only configured categories, numbered
+PASS ATS-02 Generated scenarios are editable, addable, deletable; copy-all copies numbered text
+PASS ATS-03 Re-generate after edits asks before replacing; Cancel keeps edits
+PASS ATS-04 Title and Description are optional; with no input at all (no text, Jira story or screenshot) a clear message is shown (no AI call)
+PASS TC-05 Title and Description are optional; with nothing to generate from, a clear message is shown
+PASS TC-01 Import from ATS shows ALL scenarios + fills Title/Description; Generate uses the scenarios and builds the configured table
+PASS TC-02 Edit cell, add row, delete row; copy produces TSV
+PASS TC-03 Submit asks for confirmation and reports the OAuth setup error instead of success; data kept
+PASS SHOT-01 Test Case screenshot survives opening Settings, changing a category and coming back
+PASS IMG-01 Test Case generation sends the actual screenshot and reports what the AI recognised in it
+PASS BUGICON-01 Bug icon on a test case opens Bug Sheet Filler with THAT row's scenario and expected result, focus on Actual Result
+PASS BUG-07 Opening the Bug Sheet Filler tab directly focuses Describe the Bug
+PASS BUG-01 Existing 15 fields in order; Module is a text box; spec dropdown values
+PASS BUG-02 Pasting an HTML numbered list keeps the numbers
+PASS BUG-06 Bug context fields in order (all optional); with no input and no screenshot a clear message is shown
+PASS SHOT-02 Bug screenshot survives a trip to Settings
+PASS BUG-03 Generate uses scenario + expected + description + screenshot; missing Actual Result reported, not invented; asks before overwriting
+PASS BUG-04 Clear form, then hand-pick auto-advances to the next empty field after each capture
+PASS BUG-05 Submit opens Preview with the configured fields; Confirm reports OAuth setup error; Edit returns to Bug tab
+PASS AUT-01 Sources reflect generated ATS and Test Cases; defaults Playwright + TypeScript; Download disabled
+PASS AUT-02 Invalid ZIP upload is rejected with a message
+PASS AUT-03 Generated code is verified before packaging: the user's .tag()/fixture bug is caught, sent back to the AI, fixed; Download saves the fixed project
+PASS AUT-04 Changing framework invalidates the ZIP (Download disabled until regenerated)
+PASS AUT-06 Cypress JS: a JavaScript syntax error is caught by the sandboxed parser inside the extension and repaired before the ZIP
+PASS AUT-05 Framework list and language compatibility (unsupported disabled, Cypress JS default, Cucumber/Rest Assured locked)
+PASS API-01 Rest Assured API editor: validation, JSON body validate/format, headers, query, auth, assertions, save
+PASS API-02 Rest Assured: add a second (XML) API, edit it, delete it; data persisted
+PASS API-03 Rest Assured Generate (no AI call) + Download: project contains the configured endpoint, body, auth and README
+PASS DS-01 Generate disabled until an activity is ticked or Additional Information is entered
+PASS DS-03 Execution numbers are validated before generation
+PASS DS-02 Client-facing spoken status: fixed structure, numbers only from inputs, missing items "not provided"
+PASS IMG-02 Text-only model: Test Connection reports no screenshot support; Generate with a screenshot gives a clear error and keeps the screenshot
+PASS V23-01 Settings: models load from the provider; fallback = primary is rejected; Primary and Fallback are tested separately and labelled
+PASS V23-02 Jira: wrong token -> "Authentication failed"; valid -> projects dropdown; project saved; token stored encrypted (mocked Jira)
+PASS V23-03 Evaluation Input Sheet: link validation, Test Connection reports the real blocker (no false success), Clear works, links persist
+PASS V23-04 ATS Stories: quick filters (default Assigned to me with no history), All loads ALL 137 issues (2 pages), search highlights, picking fills Title/Description after an inline confirm and collapses to one line
+PASS V27-01 ATS Stories: Recent lists the picked story, Current sprint lists sprint stories, a typed key loads directly, Clear unlinks and keeps the text; Jira is only read
+PASS V27-02 Test Case Stories: same filters; Recent is the default once there is history; a site without sprints shows a clear message
+PASS V23-05 Fallback in action: the primary model fails, the fallback produces the ATS and the result says so
+PASS V23-06 ATS: a manually added row gets a category dropdown with all 7 categories, defaulting to the first configured one
+PASS V26-01 Evaluate with no story input (no Title, Description, Additional Information, Jira story or screenshot) asks for one and makes no AI call
+PASS V23-07 Evaluation ATS: inline source choice, evaluate, weighted score with breakdown and explanation
+PASS V23-08 Evaluation ATS: Remove and Apply-suggested-wording use inline confirms; nothing changes before confirming
+PASS V23-09 Evaluation ATS: missing coverage is added only after confirmation, marked "Added by evaluation"; declining keeps the list
+PASS V25-01 Daily Status counts ALL acceptance test scenarios (generated + manual + added from evaluation), not only the generated ones
+PASS V23-10 Evaluation ATS from the sheet: Google access failure is reported, the ATS list is untouched (no false success)
+PASS V23-11 Test Case: imported ATS scenarios can be removed one by one; related generated test cases are removed only when chosen inline
+PASS V23-12 Evaluation Test Cases: score, apply a suggested Expected Result, add a missing boundary test case (inline confirms)
+PASS V24-01 Settings: Acceptance Test Scenario Sheet Link is validated, saved, and included in Sheets Test Connection
+PASS V25-02 Settings: the profile chosen last is selected again when Settings opens, and Save keeps that profile up to date
+PASS V24-02 ATS Submit: real path reports the Google blocker and keeps the list; with the Apps Script SIMULATED, all generated, manual and evaluation-added scenarios are sent with the six ATS columns
+PASS V24-03 ATS generates from a screenshot alone (no Title, Description, Additional Information or Jira story)
+PASS V26-02 Evaluate with only a screenshot as the story: the screenshot is sent with the evaluation
+PASS V24-04 Test Case: importing ATS sets the count (rounded up to 5) and categories from the ATS for that generation; removing the import restores the Settings values
+PASS V24-05 Test Case and Bug Sheet Filler generate from a single input (Additional Information only / Actual Result only)
+PASS V23-13 Notifications are tab-specific: a toast raised in one tab is not visible in another
+PASS V23-14 Clear All: inline confirm (cancel keeps data); confirm clears all work data in every tab and keeps settings and keys
+PASS SEC-01 API key never appears in page storage, URLs or console output
+PASS GEN-01 No uncaught page errors during the run
+PASS AI-02 All seven AI operations (incl. vision probe) were called; the mock answers only requests whose Authorization header carries the saved key
+
+74/74 passed

@@ -1,0 +1,53 @@
+{
+  "manifest_version": 3,
+  "name": "QA's Daily Helper",
+  "version": "2.7.0",
+  "description": "AI-assisted Acceptance Test Scenarios, test cases, bug reports, automation frameworks and daily status for QA engineers.",
+  "minimum_chrome_version": "116",
+  "icons": {
+    "16": "assets/icons/icon16.png",
+    "48": "assets/icons/icon48.png",
+    "128": "assets/icons/icon128.png"
+  },
+  "action": {
+    "default_title": "QA's Daily Helper",
+    "default_icon": {
+      "16": "assets/icons/icon16.png",
+      "48": "assets/icons/icon48.png"
+    }
+  },
+  "side_panel": {
+    "default_path": "sidepanel/sidepanel.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "sidePanel",
+    "storage",
+    "unlimitedStorage",
+    "scripting",
+    "identity"
+  ],
+  "host_permissions": [
+    "https://script.google.com/*",
+    "https://script.googleusercontent.com/*",
+    "https://api.openai.com/*",
+    "https://api.anthropic.com/*",
+    "https://api.groq.com/*"
+  ],
+  "optional_host_permissions": [
+    "<all_urls>"
+  ],
+  "oauth2": {
+    "client_id": "681974502029-27ihaghjpos0ek26k30gahqulopnj64t.apps.googleusercontent.com",
+    "scopes": [
+      "https://www.googleapis.com/auth/userinfo.email"
+    ]
+  },
+  "sandbox": {
+    "pages": [
+      "sandbox/syntax.html"
+    ]
+  }
+}

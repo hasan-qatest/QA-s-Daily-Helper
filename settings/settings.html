@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Settings - QA's Daily Helper</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="../assets/base.css">
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+  <header class="bar">
+    <h1>Settings</h1>
+    <button id="btnBack" type="button">&larr; Back</button>
+  </header>
+
+  <nav class="snav" role="tablist" aria-label="Settings sections">
+    <button class="snav-btn" role="tab" data-sec="connection" id="sn-connection" aria-controls="sec-connection"><i data-icon="plug" data-size="14"></i>Connection</button>
+    <button class="snav-btn" role="tab" data-sec="ats" id="sn-ats" aria-controls="sec-ats" title="Acceptance Test Scenario"><i data-icon="ats" data-size="14"></i>ATS</button>
+    <button class="snav-btn" role="tab" data-sec="testcase" id="sn-testcase" aria-controls="sec-testcase"><i data-icon="testcase" data-size="14"></i>Test Case</button>
+    <button class="snav-btn" role="tab" data-sec="bug" id="sn-bug" aria-controls="sec-bug"><i data-icon="bug" data-size="14"></i>Bug Sheet Filler</button>
+  </nav>
+
+  <div class="profile-bar">
+    <label for="profileSel" class="muted">Profile</label>
+    <select id="profileSel" aria-label="Configuration profile"><option value="">(no profile)</option></select>
+    <button type="button" class="icon-btn" id="profileSave" title="Save current settings as a profile" aria-label="Save as profile"><i data-icon="plus" data-size="14"></i></button>
+    <button type="button" class="icon-btn danger" id="profileDelete" title="Delete selected profile" aria-label="Delete profile"><i data-icon="trash" data-size="14"></i></button>
+    <span class="spacer"></span>
+    <button type="button" class="icon-btn" id="btnImport" title="Import configuration (.json)" aria-label="Import configuration"><i data-icon="import" data-size="14"></i></button>
+    <button type="button" class="icon-btn" id="btnExport" title="Export configuration (.json, API key excluded)" aria-label="Export configuration"><i data-icon="export" data-size="14"></i></button>
+    <input type="file" id="importFile" accept=".json,application/json" class="hidden">
+  </div>
+
+  <!-- ===================== CONNECTION ===================== -->
+  <section class="sec" id="sec-connection" role="tabpanel" aria-labelledby="sn-connection" hidden>
+    <main>
+      <div class="card">
+        <div class="card-title">AI connection</div>
+        <label class="lbl" for="aiProvider">Provider</label>
+        <select id="aiProvider"></select>
+        <div id="baseUrlWrap" class="hidden">
+          <label class="lbl" for="aiBaseUrl">API base URL</label>
+          <input id="aiBaseUrl" type="url" placeholder="https://api.example.com/v1" spellcheck="false">
+          <div class="help">Any provider with an OpenAI-compatible <code>/chat/completions</code> API (for example Google Gemini's OpenAI endpoint, Mistral, Together, OpenRouter, a local server).</div>
+        </div>
+        <label class="lbl req" for="aiKey">API Key</label>
+        <div class="secret">
+          <input id="aiKey" type="password" autocomplete="off" spellcheck="false">
+          <button type="button" class="icon-btn" id="aiKeyShow" title="Show / hide key" aria-label="Show or hide the API key" aria-pressed="false"><i data-icon="eye" data-size="14"></i></button>
+        </div>
+        <div class="help" id="aiKeyHelp">Stored encrypted in this browser only. Never logged and never exported.</div>
+        <div class="model-head">
+          <span class="lbl">Models</span>
+          <button type="button" class="link-btn" id="aiLoadModels" title="Load the models available for this API key">Load models</button>
+        </div>
+        <div id="aiModelsInfo" class="help">Click "Load models" to list the models available for your key, or type a model id.</div>
+        <datalist id="aiModelList"></datalist>
+        <label class="lbl req" for="aiModel">Primary Model</label>
+        <input id="aiModel" type="text" list="aiModelList" spellcheck="false" maxlength="200" autocomplete="off">
+        <div class="btn-row">
+          <button type="button" class="btn" id="aiTest"><i data-icon="plug" data-size="14"></i>Test Primary Model</button>
+        </div>
+        <div id="aiStatus" class="status" role="status" aria-live="polite">Not tested yet.</div>
+        <label class="lbl" for="aiFallback">Fallback Model <span class="muted">(optional)</span></label>
+        <input id="aiFallback" type="text" list="aiModelList" spellcheck="false" maxlength="200" autocomplete="off">
+        <div id="aiFallbackErr" class="err hidden" role="alert"></div>
+        <div class="help">Used automatically if the primary model fails (same provider and API key). Must be different from the primary model and tested.</div>
+        <div class="btn-row">
+          <button type="button" class="btn" id="aiTestFallback"><i data-icon="plug" data-size="14"></i>Test Fallback Model</button>
+        </div>
+        <div id="aiFallbackStatus" class="status" role="status" aria-live="polite">No fallback model configured.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Jira Cloud <span class="muted">(read-only)</span></div>
+        <label class="lbl" for="jiraSite">Jira site URL</label>
+        <input id="jiraSite" type="url" placeholder="https://yourcompany.atlassian.net" spellcheck="false">
+        <div id="jiraSiteErr" class="err hidden" role="alert"></div>
+        <label class="lbl" for="jiraEmail">Jira account email</label>
+        <input id="jiraEmail" type="email" placeholder="you@company.com" spellcheck="false" autocomplete="off">
+        <label class="lbl" for="jiraToken">Jira API Key <span class="muted">(API token)</span></label>
+        <div class="secret">
+          <input id="jiraToken" type="password" autocomplete="off" spellcheck="false">
+          <button type="button" class="icon-btn" id="jiraTokenShow" title="Show / hide token" aria-label="Show or hide the Jira API token" aria-pressed="false"><i data-icon="eye" data-size="14"></i></button>
+        </div>
+        <div class="help">Create a token at id.atlassian.com &rarr; Security &rarr; API tokens. Stored encrypted; never logged, exported or written into generated files.</div>
+        <div class="btn-row">
+          <button type="button" class="btn" id="jiraTest"><i data-icon="plug" data-size="14"></i>Test Jira Connection</button>
+        </div>
+        <label class="lbl" for="jiraProject">Project <span class="muted">(stories are loaded from this project)</span></label>
+        <select id="jiraProject" disabled><option value="">Test the connection to load projects</option></select>
+        <div id="jiraStatus" class="status" role="status" aria-live="polite">Not tested yet.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Google Sheets (Apps Script)</div>
+        <label class="lbl" for="scriptUrl">Apps Web Script URL</label>
+        <input id="scriptUrl" type="text" placeholder="https://script.google.com/macros/s/.../exec" spellcheck="false">
+        <div id="scriptErr" class="err hidden" role="alert"></div>
+        <label class="lbl" for="atsSheetUrl">Acceptance Test Scenario Sheet Link</label>
+        <input id="atsSheetUrl" type="text" placeholder="https://docs.google.com/spreadsheets/d/.../edit#gid=0" spellcheck="false">
+        <div id="atsSheetErr" class="err hidden" role="alert"></div>
+        <label class="lbl" for="tcSheetUrl">Test Case Sheet Link</label>
+        <input id="tcSheetUrl" type="text" placeholder="https://docs.google.com/spreadsheets/d/.../edit#gid=0" spellcheck="false">
+        <div id="tcSheetErr" class="err hidden" role="alert"></div>
+        <label class="lbl" for="bugSheetUrl">Bug Sheet Link</label>
+        <input id="bugSheetUrl" type="text" placeholder="https://docs.google.com/spreadsheets/d/.../edit#gid=0" spellcheck="false">
+        <div id="bugSheetErr" class="err hidden" role="alert"></div>
+        <div class="help">Open the worksheet tab and copy the address-bar URL; <code>gid=</code> selects the tab. The links may point to different tabs of the same spreadsheet. ATS Submit writes the columns ATS ID, Category, Acceptance Test Scenario, Story Title, Jira Key, Source.</div>
+        <div class="btn-row">
+          <button type="button" class="btn" id="sheetsTest"><i data-icon="plug" data-size="14"></i>Test Connection</button>
+          <button type="button" class="btn" id="btnSignOut" title="Use this if you changed Google accounts or sign-in seems stuck">Clear Google sign-in</button>
+        </div>
+        <div id="sheetsStatus" class="status" role="status" aria-live="polite">Not tested yet.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Evaluation Input Sheet <span class="muted">(optional)</span></div>
+        <div class="help">Google Sheets read through the Apps Script above. Row 1 = headers. ATS sheet columns: A = ID, B = Category, C = Scenario. Test Case sheet columns: your Test Case headers in order (Settings &gt; Test Case). The linked tab (gid) holds one story.</div>
+        <label class="lbl" for="evalAtsUrl">Acceptance Test Scenario Evaluation</label>
+        <input id="evalAtsUrl" type="text" placeholder="https://docs.google.com/spreadsheets/d/.../edit#gid=0" spellcheck="false">
+        <div id="evalAtsErr" class="err hidden" role="alert"></div>
+        <div class="btn-row">
+          <button type="button" class="btn" id="evalAtsTest"><i data-icon="plug" data-size="14"></i>Test Connection</button>
+          <button type="button" class="btn" id="evalAtsClear">Clear</button>
+        </div>
+        <div id="evalAtsStatus" class="status" role="status" aria-live="polite">Not configured (optional).</div>
+        <label class="lbl" for="evalTcUrl">Test Case Evaluation</label>
+        <input id="evalTcUrl" type="text" placeholder="https://docs.google.com/spreadsheets/d/.../edit#gid=0" spellcheck="false">
+        <div id="evalTcErr" class="err hidden" role="alert"></div>
+        <div class="btn-row">
+          <button type="button" class="btn" id="evalTcTest"><i data-icon="plug" data-size="14"></i>Test Connection</button>
+          <button type="button" class="btn" id="evalTcClear">Clear</button>
+        </div>
+        <div id="evalTcStatus" class="status" role="status" aria-live="polite">Not configured (optional).</div>
+      </div>
+    </main>
+  </section>
+
+  <!-- ===================== ATS ===================== -->
+  <section class="sec" id="sec-ats" role="tabpanel" aria-labelledby="sn-ats" hidden>
+    <main>
+      <div class="card">
+        <div class="card-title">Categories <span class="muted">(choose one or more)</span></div>
+        <div id="atsCats" class="pills" role="group" aria-label="ATS categories"></div>
+        <div id="atsCatsErr" class="err hidden" role="alert"></div>
+        <label class="lbl" for="atsCount">Acceptance Test Scenario Count</label>
+        <select id="atsCount"></select>
+        <div class="help">The ATS tab generates exactly this many scenarios, only in the selected categories.</div>
+      </div>
+    </main>
+  </section>
+
+  <!-- ===================== TEST CASE ===================== -->
+  <section class="sec" id="sec-testcase" role="tabpanel" aria-labelledby="sn-testcase" hidden>
+    <main>
+      <div class="card">
+        <div class="card-title">Headers <span class="muted">(sheet columns, in order)</span></div>
+        <div id="tcHeaders"></div>
+        <div class="help">Generated test cases contain only these columns. On Submit, values go to the matching Test Case sheet columns; missing columns are added at the end of the header row.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Coverage categories</div>
+        <div id="tcCats" class="pills" role="group" aria-label="Test case categories"></div>
+        <div id="tcCatsErr" class="err hidden" role="alert"></div>
+        <label class="lbl" for="tcCount">Test Case Count</label>
+        <select id="tcCount"></select>
+      </div>
+    </main>
+  </section>
+
+  <!-- ===================== BUG SHEET FILLER ===================== -->
+  <section class="sec" id="sec-bug" role="tabpanel" aria-labelledby="sn-bug" hidden>
+    <main>
+      <div class="card">
+        <div class="card-title">Headers <span class="muted">(form fields and sheet columns, in order)</span></div>
+        <div id="bugHeaders"></div>
+        <div class="help">The 15 standard fields keep their type (date, dropdown, text). Extra headers appear as text fields. Generate fills only these fields; Submit writes them to the Bug sheet and adds missing columns.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Dropdown options</div>
+        <span class="lbl">Assigned To</span><div id="optAssigned"></div>
+        <span class="lbl">Priority</span><div id="optPriority"></div>
+        <span class="lbl">Severity</span><div id="optSeverity"></div>
+        <span class="lbl">Bug Status</span><div id="optStatus"></div>
+      </div>
+    </main>
+  </section>
+
+  <footer class="bar actions">
+    <span id="dirty" class="dirty hidden" aria-live="polite">Unsaved changes</span>
+    <button type="button" class="btn" id="btnClearSec">Clear</button>
+    <button type="button" class="btn primary" id="btnSaveSec">Save</button>
+  </footer>
+
+  <script src="../scripts/config.js"></script>
+  <script src="../scripts/shared.js"></script>
+  <script src="../scripts/core/crypto.js"></script>
+  <script src="../scripts/core/store.js"></script>
+  <script src="../scripts/core/ui.js"></script>
+  <script src="../scripts/ai/providers.js"></script>
+  <script src="../scripts/ai/aiService.js"></script>
+  <script src="../scripts/services/jira.js"></script>
+  <script src="../scripts/services/evaluation.js"></script>
+  <script src="settings.js"></script>
+</body>
+</html>
