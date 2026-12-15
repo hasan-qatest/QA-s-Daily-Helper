@@ -20,6 +20,8 @@
    *  OpenAI:             "Invalid content type. image_url is only supported by certain models."
    *  Others:             "... does not support image input", "vision is not supported", "multimodal"
    */
+  /** An image rejected for its size/format (not because the model lacks vision): e.g. Qwen VL needs >= 28 px per side. */
+  B.isImageSizeError = (raw) => /too (small|large|big)|dimension|at least \d+|minimum|min(imum)? size|pixels?\b|\bpx\b|resolution|aspect ratio|factor|smaller than|larger than|exceeds|decode|invalid (image|base64)|unsupported (image )?format/i.test(String(raw || ''));
   B.isImageRejection = (raw) => /image|vision|multimodal|multi-modal|content.{0,40}must be a string|must be a string.{0,40}content/i.test(String(raw || ''));
 
   /* ---------- OpenAI Chat Completions format (OpenAI, Groq, compatible APIs) ---------- */

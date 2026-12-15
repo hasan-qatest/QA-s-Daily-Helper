@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "QA's Daily Helper",
-  "version": "2.7.0",
+  "version": "2.7.1",
   "description": "AI-assisted Acceptance Test Scenarios, test cases, bug reports, automation frameworks and daily status for QA engineers.",
   "minimum_chrome_version": "116",
   "icons": {

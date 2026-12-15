@@ -1,438 +1,444 @@
 {
-  "at": "2026-12-14T07:54:38.898Z",
+  "at": "2026-12-15T06:16:03.888Z",
   "chromium": "chromium-1179/chrome-win/chrome.exe",
   "results": [
     {
       "id": "NAV-01",
       "name": "Extension loads with name, five tabs in order, ATS default",
       "status": "PASS",
-      "ms": 310
+      "ms": 330
     },
     {
       "id": "NAV-02",
       "name": "Active tab is visually emphasised (wider, larger text); inactive tabs stay clickable",
       "status": "PASS",
-      "ms": 338
+      "ms": 288
     },
     {
       "id": "AI-01",
       "name": "Generate without AI connection shows actionable error",
       "status": "PASS",
-      "ms": 86
+      "ms": 81
     },
     {
       "id": "SET-01",
       "name": "Settings opens on Connection with four sections; API key field is masked",
       "status": "PASS",
-      "ms": 261
+      "ms": 232
     },
     {
       "id": "SET-02",
       "name": "Wrong API key -> clear authentication error",
       "status": "PASS",
-      "ms": 117
+      "ms": 89
     },
     {
       "id": "SET-03",
       "name": "Invalid model -> model error",
       "status": "PASS",
-      "ms": 157
+      "ms": 173
     },
     {
       "id": "SET-04",
       "name": "Valid key + model: Test Connection succeeds, Save enables generation; key stored encrypted",
       "status": "PASS",
-      "ms": 999
+      "ms": 1004
     },
     {
       "id": "SET-05",
       "name": "Apps Script / sheet URL validation messages",
       "status": "PASS",
-      "ms": 132
+      "ms": 126
     },
     {
       "id": "SET-06",
       "name": "Sheets Test Connection without OAuth client reports the setup step (no false success)",
       "status": "PASS",
-      "ms": 53
+      "ms": 57
     },
     {
       "id": "SET-07",
       "name": "ATS settings: category pills multi-select, count options 5-50, default 10, save",
       "status": "PASS",
-      "ms": 334
+      "ms": 321
     },
     {
       "id": "SET-08",
       "name": "Test Case headers: add, duplicate/formula rejected, remove, reorder; save",
       "status": "PASS",
-      "ms": 397
+      "ms": 355
     },
     {
       "id": "SET-09",
       "name": "Bug Sheet Filler settings show 15 standard headers and spec dropdown values",
       "status": "PASS",
-      "ms": 151
+      "ms": 150
     },
     {
       "id": "SET-10",
       "name": "Export configuration downloads JSON without the API key",
       "status": "PASS",
-      "ms": 239
+      "ms": 360
     },
     {
       "id": "SET-11",
       "name": "Unsaved changes warn before leaving; Back returns to the previous tab",
       "status": "PASS",
-      "ms": 386
+      "ms": 418
     },
     {
       "id": "ATS-01",
       "name": "Generate produces exactly the configured count, only configured categories, numbered",
       "status": "PASS",
-      "ms": 505
+      "ms": 523
     },
     {
       "id": "ATS-02",
       "name": "Generated scenarios are editable, addable, deletable; copy-all copies numbered text",
       "status": "PASS",
-      "ms": 520
+      "ms": 521
     },
     {
       "id": "ATS-03",
       "name": "Re-generate after edits asks before replacing; Cancel keeps edits",
       "status": "PASS",
-      "ms": 106
+      "ms": 121
     },
     {
       "id": "ATS-04",
       "name": "Title and Description are optional; with no input at all (no text, Jira story or screenshot) a clear message is shown (no AI call)",
       "status": "PASS",
-      "ms": 90
+      "ms": 110
     },
     {
       "id": "TC-05",
       "name": "Title and Description are optional; with nothing to generate from, a clear message is shown",
       "status": "PASS",
-      "ms": 97
+      "ms": 108
     },
     {
       "id": "TC-01",
       "name": "Import from ATS shows ALL scenarios + fills Title/Description; Generate uses the scenarios and builds the configured table",
       "status": "PASS",
-      "ms": 586
+      "ms": 566
     },
     {
       "id": "TC-02",
       "name": "Edit cell, add row, delete row; copy produces TSV",
       "status": "PASS",
-      "ms": 456
+      "ms": 441
     },
     {
       "id": "TC-03",
       "name": "Submit asks for confirmation and reports the OAuth setup error instead of success; data kept",
       "status": "PASS",
-      "ms": 78
+      "ms": 89
     },
     {
       "id": "SHOT-01",
       "name": "Test Case screenshot survives opening Settings, changing a category and coming back",
       "status": "PASS",
-      "ms": 506
+      "ms": 552
     },
     {
       "id": "IMG-01",
       "name": "Test Case generation sends the actual screenshot and reports what the AI recognised in it",
       "status": "PASS",
-      "ms": 544
+      "ms": 561
     },
     {
       "id": "BUGICON-01",
       "name": "Bug icon on a test case opens Bug Sheet Filler with THAT row's scenario and expected result, focus on Actual Result",
       "status": "PASS",
-      "ms": 475
+      "ms": 510
     },
     {
       "id": "BUG-07",
       "name": "Opening the Bug Sheet Filler tab directly focuses Describe the Bug",
       "status": "PASS",
-      "ms": 404
+      "ms": 418
     },
     {
       "id": "BUG-01",
       "name": "Existing 15 fields in order; Module is a text box; spec dropdown values",
       "status": "PASS",
-      "ms": 249
+      "ms": 290
     },
     {
       "id": "BUG-02",
       "name": "Pasting an HTML numbered list keeps the numbers",
       "status": "PASS",
-      "ms": 13
+      "ms": 11
     },
     {
       "id": "BUG-06",
       "name": "Bug context fields in order (all optional); with no input and no screenshot a clear message is shown",
       "status": "PASS",
-      "ms": 127
+      "ms": 149
     },
     {
       "id": "SHOT-02",
       "name": "Bug screenshot survives a trip to Settings",
       "status": "PASS",
-      "ms": 296
+      "ms": 413
     },
     {
       "id": "BUG-03",
       "name": "Generate uses scenario + expected + description + screenshot; missing Actual Result reported, not invented; asks before overwriting",
       "status": "PASS",
-      "ms": 547
+      "ms": 523
     },
     {
       "id": "BUG-04",
       "name": "Clear form, then hand-pick auto-advances to the next empty field after each capture",
       "status": "PASS",
-      "ms": 1042
+      "ms": 1076
     },
     {
       "id": "BUG-05",
       "name": "Submit opens Preview with the configured fields; Confirm reports OAuth setup error; Edit returns to Bug tab",
       "status": "PASS",
-      "ms": 339
+      "ms": 413
     },
     {
       "id": "AUT-01",
       "name": "Sources reflect generated ATS and Test Cases; defaults Playwright + TypeScript; Download disabled",
       "status": "PASS",
-      "ms": 258
+      "ms": 294
     },
     {
       "id": "AUT-02",
       "name": "Invalid ZIP upload is rejected with a message",
       "status": "PASS",
-      "ms": 57
+      "ms": 60
     },
     {
       "id": "AUT-03",
       "name": "Generated code is verified before packaging: the user's .tag()/fixture bug is caught, sent back to the AI, fixed; Download saves the fixed project",
       "status": "PASS",
-      "ms": 892
+      "ms": 973
     },
     {
       "id": "AUT-04",
       "name": "Changing framework invalidates the ZIP (Download disabled until regenerated)",
       "status": "PASS",
-      "ms": 21
+      "ms": 20
     },
     {
       "id": "AUT-06",
       "name": "Cypress JS: a JavaScript syntax error is caught by the sandboxed parser inside the extension and repaired before the ZIP",
       "status": "PASS",
-      "ms": 1017
+      "ms": 1894
     },
     {
       "id": "AUT-05",
       "name": "Framework list and language compatibility (unsupported disabled, Cypress JS default, Cucumber/Rest Assured locked)",
       "status": "PASS",
-      "ms": 44
+      "ms": 42
     },
     {
       "id": "API-01",
       "name": "Rest Assured API editor: validation, JSON body validate/format, headers, query, auth, assertions, save",
       "status": "PASS",
-      "ms": 669
+      "ms": 662
     },
     {
       "id": "API-02",
       "name": "Rest Assured: add a second (XML) API, edit it, delete it; data persisted",
       "status": "PASS",
-      "ms": 352
+      "ms": 355
     },
     {
       "id": "API-03",
       "name": "Rest Assured Generate (no AI call) + Download: project contains the configured endpoint, body, auth and README",
       "status": "PASS",
-      "ms": 359
+      "ms": 393
     },
     {
       "id": "DS-01",
       "name": "Generate disabled until an activity is ticked or Additional Information is entered",
       "status": "PASS",
-      "ms": 130
+      "ms": 126
     },
     {
       "id": "DS-03",
       "name": "Execution numbers are validated before generation",
       "status": "PASS",
-      "ms": 81
+      "ms": 69
     },
     {
       "id": "DS-02",
       "name": "Client-facing spoken status: fixed structure, numbers only from inputs, missing items \"not provided\"",
       "status": "PASS",
-      "ms": 939
+      "ms": 961
     },
     {
       "id": "IMG-02",
       "name": "Text-only model: Test Connection reports no screenshot support; Generate with a screenshot gives a clear error and keeps the screenshot",
       "status": "PASS",
-      "ms": 31018
+      "ms": 30973
+    },
+    {
+      "id": "IMG-03",
+      "name": "Vision model with a minimum image size (Qwen-style): Test Connection reports screenshots supported, not \"NOT supported\"",
+      "status": "PASS",
+      "ms": 794
     },
     {
       "id": "V23-01",
       "name": "Settings: models load from the provider; fallback = primary is rejected; Primary and Fallback are tested separately and labelled",
       "status": "PASS",
-      "ms": 2331
+      "ms": 2202
     },
     {
       "id": "V23-02",
       "name": "Jira: wrong token -> \"Authentication failed\"; valid -> projects dropdown; project saved; token stored encrypted (mocked Jira)",
       "status": "PASS",
-      "ms": 499
+      "ms": 416
     },
     {
       "id": "V23-03",
       "name": "Evaluation Input Sheet: link validation, Test Connection reports the real blocker (no false success), Clear works, links persist",
       "status": "PASS",
-      "ms": 470
+      "ms": 365
     },
     {
       "id": "V23-04",
       "name": "ATS Stories: quick filters (default Assigned to me with no history), All loads ALL 137 issues (2 pages), search highlights, picking fills Title/Description after an inline confirm and collapses to one line",
       "status": "PASS",
-      "ms": 1104
+      "ms": 837
     },
     {
       "id": "V27-01",
       "name": "ATS Stories: Recent lists the picked story, Current sprint lists sprint stories, a typed key loads directly, Clear unlinks and keeps the text; Jira is only read",
       "status": "PASS",
-      "ms": 908
+      "ms": 812
     },
     {
       "id": "V27-02",
       "name": "Test Case Stories: same filters; Recent is the default once there is history; a site without sprints shows a clear message",
       "status": "PASS",
-      "ms": 466
+      "ms": 446
     },
     {
       "id": "V23-05",
       "name": "Fallback in action: the primary model fails, the fallback produces the ATS and the result says so",
       "status": "PASS",
-      "ms": 442
+      "ms": 429
     },
     {
       "id": "V23-06",
       "name": "ATS: a manually added row gets a category dropdown with all 7 categories, defaulting to the first configured one",
       "status": "PASS",
-      "ms": 61
+      "ms": 68
     },
     {
       "id": "V26-01",
       "name": "Evaluate with no story input (no Title, Description, Additional Information, Jira story or screenshot) asks for one and makes no AI call",
       "status": "PASS",
-      "ms": 191
+      "ms": 178
     },
     {
       "id": "V23-07",
       "name": "Evaluation ATS: inline source choice, evaluate, weighted score with breakdown and explanation",
       "status": "PASS",
-      "ms": 528
+      "ms": 534
     },
     {
       "id": "V23-08",
       "name": "Evaluation ATS: Remove and Apply-suggested-wording use inline confirms; nothing changes before confirming",
       "status": "PASS",
-      "ms": 288
+      "ms": 208
     },
     {
       "id": "V23-09",
       "name": "Evaluation ATS: missing coverage is added only after confirmation, marked \"Added by evaluation\"; declining keeps the list",
       "status": "PASS",
-      "ms": 455
+      "ms": 448
     },
     {
       "id": "V25-01",
       "name": "Daily Status counts ALL acceptance test scenarios (generated + manual + added from evaluation), not only the generated ones",
       "status": "PASS",
-      "ms": 613
+      "ms": 567
     },
     {
       "id": "V23-10",
       "name": "Evaluation ATS from the sheet: Google access failure is reported, the ATS list is untouched (no false success)",
       "status": "PASS",
-      "ms": 273
+      "ms": 214
     },
     {
       "id": "V23-11",
       "name": "Test Case: imported ATS scenarios can be removed one by one; related generated test cases are removed only when chosen inline",
       "status": "PASS",
-      "ms": 2153
+      "ms": 1991
     },
     {
       "id": "V23-12",
       "name": "Evaluation Test Cases: score, apply a suggested Expected Result, add a missing boundary test case (inline confirms)",
       "status": "PASS",
-      "ms": 4495
+      "ms": 4236
     },
     {
       "id": "V24-01",
       "name": "Settings: Acceptance Test Scenario Sheet Link is validated, saved, and included in Sheets Test Connection",
       "status": "PASS",
-      "ms": 575
+      "ms": 392
     },
     {
       "id": "V25-02",
       "name": "Settings: the profile chosen last is selected again when Settings opens, and Save keeps that profile up to date",
       "status": "PASS",
-      "ms": 979
+      "ms": 745
     },
     {
       "id": "V24-02",
       "name": "ATS Submit: real path reports the Google blocker and keeps the list; with the Apps Script SIMULATED, all generated, manual and evaluation-added scenarios are sent with the six ATS columns",
       "status": "PASS",
-      "ms": 932
+      "ms": 772
     },
     {
       "id": "V24-03",
       "name": "ATS generates from a screenshot alone (no Title, Description, Additional Information or Jira story)",
       "status": "PASS",
-      "ms": 919
+      "ms": 775
     },
     {
       "id": "V26-02",
       "name": "Evaluate with only a screenshot as the story: the screenshot is sent with the evaluation",
       "status": "PASS",
-      "ms": 520
+      "ms": 481
     },
     {
       "id": "V24-04",
       "name": "Test Case: importing ATS sets the count (rounded up to 5) and categories from the ATS for that generation; removing the import restores the Settings values",
       "status": "PASS",
-      "ms": 2262
+      "ms": 2147
     },
     {
       "id": "V24-05",
       "name": "Test Case and Bug Sheet Filler generate from a single input (Additional Information only / Actual Result only)",
       "status": "PASS",
-      "ms": 2244
+      "ms": 2149
     },
     {
       "id": "V23-13",
       "name": "Notifications are tab-specific: a toast raised in one tab is not visible in another",
       "status": "PASS",
-      "ms": 365
+      "ms": 352
     },
     {
       "id": "V23-14",
       "name": "Clear All: inline confirm (cancel keeps data); confirm clears all work data in every tab and keeps settings and keys",
       "status": "PASS",
-      "ms": 454
+      "ms": 402
     },
     {
       "id": "SEC-01",
       "name": "API key never appears in page storage, URLs or console output",
       "status": "PASS",
-      "ms": 15
+      "ms": 6
     },
     {
       "id": "GEN-01",

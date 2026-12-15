@@ -216,6 +216,15 @@ function startServer() {
     }
     const hasImg = body.messages.some((m) => Array.isArray(m.content) && m.content.some((p) => p.type === 'image_url'));
     if (body.model === 'text-model' && hasImg) return route.fulfill({ status: 400, contentType: 'application/json', body: JSON.stringify({ error: { message: "'messages.1' : for 'role:user' the following must be satisfied[('messages.1.content' : value must be a string)]", type: 'invalid_request_error' } }) });
+    // A vision model that, like Qwen VL on Groq, rejects images smaller than 28 px per side.
+    if (body.model === 'small-vision-model' && hasImg) {
+      const tooSmall = body.messages.some((m) => Array.isArray(m.content) && m.content.some((p) => {
+        if (p.type !== 'image_url') return false;
+        const b = Buffer.from(String(p.image_url.url).split(',')[1] || '', 'base64');
+        return b.length > 24 && (b.readUInt32BE(16) < 28 || b.readUInt32BE(20) < 28);
+      }));
+      if (tooSmall) return route.fulfill({ status: 400, contentType: 'application/json', body: JSON.stringify({ error: { message: 'Image is too small: height:24 or width:64 must be larger than factor:28', type: 'invalid_request_error' } }) });
+    }
     if (failPrimary && body.model === 'gpt-test') return route.fulfill({ status: 404, contentType: 'application/json', body: JSON.stringify({ error: { message: 'The model `gpt-test` does not exist', code: 'model_not_found' } }) });
     if (body.model === 'bad-model') return route.fulfill({ status: 404, contentType: 'application/json', body: JSON.stringify({ error: { message: 'The model `bad-model` does not exist', code: 'model_not_found' } }) });
     await new Promise((r) => setTimeout(r, 250));
@@ -941,6 +950,23 @@ function startServer() {
     expect(/does not accept images/.test(m) && /screenshots are kept/i.test(m), m);
     expect(aiCalls.length === before, 'refused before calling the model');
     expect((await page.locator('#tc_shot .shot-preview').count()) === 1, 'screenshot preserved');
+  });
+
+  await step('IMG-03', 'Vision model with a minimum image size (Qwen-style): Test Connection reports screenshots supported, not "NOT supported"', async () => {
+    await page.click('#btnSettings');
+    await page.waitForURL(/settings\.html/);
+    try {
+      await page.fill('#aiModel', 'small-vision-model');
+      await page.click('#aiTest');
+      await pollUntil(page, () => /Connected to/.test(document.querySelector('#aiStatus').textContent), null, { timeout: 15000 });
+      const st = await page.locator('#aiStatus').textContent();
+      expect(/Screenshots: supported \(vision model\)/.test(st) && !/NOT supported/.test(st), st);
+    } finally {
+      await page.fill('#aiModel', 'text-model');
+      await page.click('#btnBack');
+      await page.locator('.dialog').waitFor({ timeout: 1500 }).then(() => confirmDialog(true)).catch(() => {});
+      await page.waitForURL(/sidepanel\.html/);
+    }
   });
 
   /* ===== v2.3 (AI / Jira / Google are SIMULATED by network mocks in this suite) ===== */

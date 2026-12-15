@@ -543,3 +543,19 @@ test('v2.7 recent stories: newest first, no duplicates, per project, at most 10,
   assert.deepStrictEqual((await B.jira.getRecent('WEB')).map((r) => r.key), ['WEB-1']);
   assert.ok(!JSON.stringify(storage).includes('secret text'));
 });
+
+/* ---------------- v2.7.1: screenshot-support check ---------------- */
+test('v2.7.1 vision check: a size/format complaint is not mistaken for "model cannot read images"', () => {
+  const noVision = [
+    "'messages.1' : for 'role:user' the following must be satisfied[('messages.1.content' : value must be a string)]",
+    'image_url is only supported by certain models',
+    'This model does not support image input'
+  ];
+  const sizeProblem = [
+    'height:24 or width:64 must be larger than factor:28',
+    'Image is too small. Images must be at least 28 pixels on each side.',
+    'Invalid image: could not decode base64 data'
+  ];
+  noVision.forEach((m) => assert.ok(B.isImageRejection(m) && !B.isImageSizeError(m), m));
+  sizeProblem.forEach((m) => assert.ok(B.isImageSizeError(m), m));
+});

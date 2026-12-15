@@ -1,6 +1,6 @@
 {
   "name": "qas-daily-helper",
-  "version": "2.7.0",
+  "version": "2.7.1",
   "private": true,
   "description": "Development scripts for the QA's Daily Helper Chrome extension (the extension itself needs no build or dependencies).",
   "scripts": {

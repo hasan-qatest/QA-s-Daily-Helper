@@ -19,7 +19,7 @@
     AI_MODEL: 'Check the Model field in Settings > Connection. Use the exact model id from the provider documentation.',
     AI_RATE_LIMIT: 'Wait a minute and try again, or check the usage limits / billing on the provider account.',
     AI_UNAVAILABLE: 'The provider is having problems. Try again in a few minutes.',
-    AI_IMAGES: 'Your screenshots are kept. Choose a vision-capable model in Settings > Connection (for example gpt-4o or gpt-4.1 on OpenAI, any Claude model, or meta-llama/llama-4-scout-17b-16e-instruct on Groq), Save and Test Primary Model, then Generate again. Or remove the screenshots to generate from text only.',
+    AI_IMAGES: 'Your screenshots are kept. Choose a vision-capable model in Settings > Connection (for example gpt-4o or gpt-4.1 on OpenAI, any Claude model, or qwen/qwen3.8-27b on Groq), Save and Test Primary Model, then Generate again. Or remove the screenshots to generate from text only.',
     AI_PROVIDER: 'Check the provider status and your settings, then try again.',
     AI_TIMEOUT: 'Try again. If it keeps happening, reduce the requested count or the amount of input text.',
     AI_TRUNCATED: 'The answer was cut off because it was too long. Reduce the count or the amount of input and try again.',
@@ -137,25 +137,28 @@
   function probeImage() {
     try {
       const c = document.createElement('canvas');
-      c.width = 64; c.height = 24;
+      // 256 x 96: above every provider's minimum (Qwen VL needs at least 28 px per side; 24 px used to be rejected).
+      c.width = 256; c.height = 96;
       const g = c.getContext('2d');
-      g.fillStyle = '#fff'; g.fillRect(0, 0, 64, 24);
-      g.fillStyle = '#000'; g.font = 'bold 16px sans-serif'; g.fillText('QA', 18, 18);
+      g.fillStyle = '#fff'; g.fillRect(0, 0, 256, 96);
+      g.fillStyle = '#000'; g.font = 'bold 56px sans-serif'; g.fillText('QA', 88, 68);
       return { dataUrl: c.toDataURL('image/png'), name: 'probe' };
     } catch (e) { return null; }
   }
 
-  /** true = model accepted an image, false = model rejected images, null = could not tell. */
+  /** { vision: true | false | null, reason } — true = accepted an image, false = rejected images, null = could not tell. */
   async function probeVision(ai, apiKey) {
     const img = probeImage();
-    if (!img) return null;
+    if (!img) return { vision: null, reason: '' };
     try {
       await callOnce(ai, apiKey, { system: 'Answer with one word.', user: 'What text is in the image?', images: [img], maxTokens: 512 }, 30000);
-      return true;
+      return { vision: true, reason: '' };
     } catch (e) {
-      if (e.code === 'AI_IMAGES') return false;
+      // Only a real "no image input" answer means unsupported; a size/format complaint is inconclusive.
+      const reason = String(e.message || '').replace(/^.*?Details:\s*/, '').slice(0, 200);
+      if (e.code === 'AI_IMAGES' && !B.isImageSizeError(e.message)) return { vision: false, reason };
       B.log.warn('ai', 'Vision probe inconclusive', { code: e.code });
-      return null;
+      return { vision: null, reason };
     }
   }
 
@@ -174,12 +177,14 @@
           images: [],
           maxTokens: 512
         }, 30000);
-        const vision = await probeVision(ai, apiKey);
+        const probe = await probeVision(ai, apiKey);
+        const vision = probe.vision;
+        const why = probe.reason ? ` (${providerFor(ai).label} said: ${probe.reason})` : '';
         return {
           ok: true,
           vision,
           message: `Connected to ${providerFor(ai).label} with model "${ai.model}".` +
-            (vision === true ? ' Screenshots: supported (vision model).' : vision === false ? ' Screenshots: NOT supported by this model; generation works from text only.' : ' Screenshot support could not be checked.'),
+            (vision === true ? ' Screenshots: supported (vision model).' : vision === false ? ' Screenshots: NOT supported by this model; generation works from text only.' + why : ' Screenshot support could not be checked' + why + '; generation with a screenshot will still be tried.'),
           sample: String(res.text || '').slice(0, 40)
         };
       } catch (e) {

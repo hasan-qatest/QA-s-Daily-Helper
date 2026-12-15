@@ -44,6 +44,7 @@ PASS DS-01 Generate disabled until an activity is ticked or Additional Informati
 PASS DS-03 Execution numbers are validated before generation
 PASS DS-02 Client-facing spoken status: fixed structure, numbers only from inputs, missing items "not provided"
 PASS IMG-02 Text-only model: Test Connection reports no screenshot support; Generate with a screenshot gives a clear error and keeps the screenshot
+PASS IMG-03 Vision model with a minimum image size (Qwen-style): Test Connection reports screenshots supported, not "NOT supported"
 PASS V23-01 Settings: models load from the provider; fallback = primary is rejected; Primary and Fallback are tested separately and labelled
 PASS V23-02 Jira: wrong token -> "Authentication failed"; valid -> projects dropdown; project saved; token stored encrypted (mocked Jira)
 PASS V23-03 Evaluation Input Sheet: link validation, Test Connection reports the real blocker (no false success), Clear works, links persist
@@ -73,4 +74,5 @@ PASS SEC-01 API key never appears in page storage, URLs or console output
 PASS GEN-01 No uncaught page errors during the run
 PASS AI-02 All seven AI operations (incl. vision probe) were called; the mock answers only requests whose Authorization header carries the saved key
 
-74/74 passed
+75/75 passed
+exit 0

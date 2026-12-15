@@ -334,7 +334,7 @@ Every generated UI project contains:
 | "The API key was rejected" | Copy the key again from the provider console. Check that it belongs to the selected provider. |
 | "The model was not found…" | Use the exact model id from the provider documentation. Some keys lack access to some models. |
 | "rate limit or quota reached" | Wait, or check billing and usage limits. Retries already happened automatically. |
-| "The selected model does not accept screenshots/images" (or Test Connection says "Screenshots: NOT supported") | Your screenshots are kept. Pick a vision model, for example `gpt-4o` or `gpt-4.1` (OpenAI), any Claude model, or `meta-llama/llama-4-scout-17b-16e-instruct` (Groq). Save, Test Primary Model, then Generate again. Or remove the screenshots. |
+| "The selected model does not accept screenshots/images" (or Test Connection says "Screenshots: NOT supported") | Your screenshots are kept. Pick a vision model, for example `gpt-4o` or `gpt-4.1` (OpenAI), any Claude model, or `qwen/qwen3.8-27b` (Groq). Click **Load models** to see what your key offers, because providers retire models. Save, test the model again, then Generate. If the test shows the provider's reason, it explains why the image was refused. Or remove the screenshots. |
 | "The screenshots are too large to send together" | Remove some of the up to 5 screenshots. |
 | Rest Assured "Fix the API configuration first" | Click the edit icon of the API named in the message and correct the listed fields. |
 | "The AI answer was too long and was cut off" | Lower the count in Settings, shorten the input, or use a model with a larger output limit. |

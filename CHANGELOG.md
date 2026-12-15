@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.7.1 (2026-12-15)
+
+### Fixed
+- **Screenshot check in Test Primary/Fallback Model:** vision models that need a minimum image size (for example `qwen/qwen3.8-27b` on Groq, which needs at least 28 px per side) were wrongly reported as "Screenshots: NOT supported". The cause was the tiny 64 x 24 test image.
+  - The test image is now 256 x 96.
+  - A size or format complaint from the provider no longer counts as "no vision".
+  - When the check says "NOT supported" or "could not be checked", the provider's own reason is now shown.
+  - **After updating, test the model again** in Settings > Connection, so the corrected result is saved.
+
 ## 2.7.0 (2026-12-14)
 
 ### Changed
